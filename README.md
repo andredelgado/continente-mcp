@@ -1,35 +1,35 @@
 # Usage stats
 
-Updated 2026-12-02 by the Usage stats workflow on `main`. The counts are what npm and GitHub publish; nothing is collected from the server or its users.
+Updated 2026-12-03 by the Usage stats workflow on `main`. The counts are what npm and GitHub publish; nothing is collected from the server or its users.
 
 | | Last 7 days | Last 30 days |
 | --- | --- | --- |
-| npm downloads | 550 | 2585 |
-| Repository views | 519 | — |
-| Repository clones | 339 | — |
+| npm downloads | 553 | 2594 |
+| Repository views | 289 | — |
+| Repository clones | 341 | — |
 
 A dash means coverage is incomplete. Each total covers full UTC days through yesterday.
 
-Claude Desktop extension downloads, all releases: 449.
+Claude Desktop extension downloads, all releases: 456.
 
-Docker image downloads from ghcr.io, all versions: 437 (as of 2026-12-02).
+Docker image downloads from ghcr.io, all versions: 475 (as of 2026-12-03).
 
 npm counts every download, including CI runs, mirrors and repeated `npx` installs, and ghcr.io counts every image pull, so read them as a trend rather than a number of users. Daily unique visitors cannot be added up into unique visitors for a longer period.
 
 ## GitHub reach and referrers
 
-GitHub’s rolling 14-day window, recorded on 2026-12-02 (UTC).
+GitHub’s rolling 14-day window, recorded on 2026-12-03 (UTC).
 
-Unique repository visitors: 377. Unique cloners: 250.
+Unique repository visitors: 378. Unique cloners: 232.
 
 | Top referring sites | Views | Unique visitors |
 | --- | ---: | ---: |
 | t.co | 225 | 202 |
-| Google | 54 | 50 |
-| reddit.com | 51 | 39 |
-| github.com | 31 | 13 |
+| Google | 58 | 54 |
+| reddit.com | 45 | 35 |
+| github.com | 19 | 11 |
 | com.reddit.frontpage | 7 | 5 |
-| teams.public.onecdn.static.microsoft | 6 | 6 |
+| teams.public.onecdn.static.microsoft | 5 | 5 |
 | ecosia.org | 4 | 4 |
 | Bing | 2 | 2 |
 | DuckDuckGo | 1 | 1 |
