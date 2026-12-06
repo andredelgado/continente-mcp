@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-06
+
 ### Fixed
 
 - Sign-in errors reach clients that check tool results against their output schema, the MCP SDK's own client among them. The `signIn.settings` lists were described as fixed-length tuples, whose JSON Schema uses the draft 2020-12 `prefixItems` keyword with `items: false`. A draft-07 validator reads that as "no items allowed", so it rejected every `not_authenticated` result and the user saw a protocol error instead of how to sign in. They are now plain two-item lists, and a contract test refuses draft 2020-12-only keywords in any tool schema. The tests now list the tools before calling them, as clients do, so every result is checked against its schema.
@@ -321,7 +323,8 @@ Contract review before 1.0. These change field names and shapes; clients that re
 - Automatic sign-in from environment variables or a private credentials file, and a `login` command.
 - The `basket-planner` skill for planning a shopping list and updating the basket.
 
-[Unreleased]: https://github.com/andredelgado/continente-mcp/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/andredelgado/continente-mcp/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/andredelgado/continente-mcp/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/andredelgado/continente-mcp/compare/v0.16.1...v1.0.0
 [0.16.1]: https://github.com/andredelgado/continente-mcp/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/andredelgado/continente-mcp/compare/v0.15.0...v0.16.0
