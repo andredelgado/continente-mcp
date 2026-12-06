@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Playwright 1.65.2, in the npm package and the Docker image. The server downloads the matching Chromium once, the first time it starts after updating.
+
 ## [1.0.1] - 2026-12-06
 
 ### Fixed
