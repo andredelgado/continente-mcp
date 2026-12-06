@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Sign-in errors reach clients that check tool results against their output schema, the MCP SDK's own client among them. The `signIn.settings` lists were described as fixed-length tuples, whose JSON Schema uses the draft 2020-12 `prefixItems` keyword with `items: false`. A draft-07 validator reads that as "no items allowed", so it rejected every `not_authenticated` result and the user saw a protocol error instead of how to sign in. They are now plain two-item lists, and a contract test refuses draft 2020-12-only keywords in any tool schema. The tests now list the tools before calling them, as clients do, so every result is checked against its schema.
+
 ## [1.0.0] - 2026-11-27
 
 The first stable release. From now on the tool contract follows [Semantic Versioning](docs/stability.md): a change that could break a client using it as documented needs a new major version. The project is feature-complete and in maintenance, so fixes for website changes, bugs and security issues continue and new features are unlikely.

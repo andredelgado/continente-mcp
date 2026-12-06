@@ -58,9 +58,12 @@ export const SignInRecoverySchema = z.strictObject({
   action: z.enum(['configure_credentials', 'check_credentials_or_sign_in', 'confirm_not_a_robot']),
   /** For `confirm_not_a_robot`: a sign-in window `opened` or was `already_open` on this computer, or none can be shown here (`not_available`). Otherwise null. */
   signInWindow: z.enum(['opened', 'already_open', 'not_available']).nullable(),
+  // Plain arrays, not tuples: a tuple's JSON Schema uses draft 2020-12 `prefixItems` with `items: false`,
+  // which a draft-07 validator (the MCP SDK's default) reads as "no items allowed" and so rejects every
+  // sign-in error.
   settings: z.strictObject({
-    environment: z.tuple([z.literal('CONTINENTE_EMAIL'), z.literal('CONTINENTE_PASSWORD')]),
-    claudeDesktopExtension: z.tuple([z.literal('email'), z.literal('password')]),
+    environment: z.array(z.enum(['CONTINENTE_EMAIL', 'CONTINENTE_PASSWORD'])).length(2),
+    claudeDesktopExtension: z.array(z.enum(['email', 'password'])).length(2),
   }),
   /** Run in a terminal to sign in and complete any extra verification. */
   command: z.literal('npx -y continentept-mcp login --show-browser'),

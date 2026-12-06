@@ -332,36 +332,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -937,36 +929,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -1265,36 +1249,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -2330,36 +2306,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -2925,36 +2893,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -4129,36 +4089,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -4771,36 +4723,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -5219,36 +5163,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -5612,36 +5548,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -6045,36 +5973,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -6591,36 +6511,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -7583,36 +7495,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -8952,36 +8856,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -9360,36 +9256,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -10524,36 +10412,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -10852,36 +10732,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [
@@ -11265,36 +11137,28 @@
                         "type": "object",
                         "properties": {
                           "environment": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_EMAIL"
-                              },
-                              {
-                                "type": "string",
-                                "const": "CONTINENTE_PASSWORD"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "CONTINENTE_EMAIL",
+                                "CONTINENTE_PASSWORD"
+                              ]
+                            }
                           },
                           "claudeDesktopExtension": {
-                            "type": "array",
-                            "prefixItems": [
-                              {
-                                "type": "string",
-                                "const": "email"
-                              },
-                              {
-                                "type": "string",
-                                "const": "password"
-                              }
-                            ],
-                            "items": false,
                             "minItems": 2,
-                            "maxItems": 2
+                            "maxItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "email",
+                                "password"
+                              ]
+                            }
                           }
                         },
                         "required": [

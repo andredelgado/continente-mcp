@@ -42,3 +42,26 @@ test('the tool contract matches test/contract/tools.json', async t => {
   assert.deepEqual(contract.prompts, before.prompts, 'The prompts changed.');
   assert.deepEqual(contract.resources, before.resources, 'The resources changed.');
 });
+
+/** Keywords that only draft 2020-12 understands. A draft-07 validator, the MCP SDK's default, ignores or misreads them. */
+const DRAFT_2020_ONLY = ['prefixItems', 'unevaluatedProperties', 'unevaluatedItems', 'dependentRequired', 'dependentSchemas', '$dynamicRef', '$dynamicAnchor'];
+function keywords(node: unknown, path: string, found: string[], propertyNames = false): string[] {
+  if (Array.isArray(node)) node.forEach((item, index) => keywords(item, `${path}/${index}`, found));
+  else if (node && typeof node === 'object') {
+    for (const [key, value] of Object.entries(node)) {
+      if (!propertyNames && DRAFT_2020_ONLY.includes(key)) found.push(`${path}/${key}`);
+      keywords(value, `${path}/${key}`, found, !propertyNames && (key === 'properties' || key === 'patternProperties'));
+    }
+  }
+  return found;
+}
+
+test('every schema reads the same under draft-07 validators as under draft 2020-12', async t => {
+  const { services } = injectedServices(); const { client } = await connect(t, services);
+  const found: string[] = [];
+  for (const tool of (await client.listTools()).tools) {
+    keywords(tool.inputSchema, `${tool.name}/inputSchema`, found);
+    keywords(tool.outputSchema, `${tool.name}/outputSchema`, found);
+  }
+  assert.deepEqual(found, [], 'Use plain arrays instead of tuples, and no other draft 2020-12-only keywords.');
+});

@@ -34,5 +34,7 @@ export async function connect(t: TestContext, services: ShoppingServices) {
   const client = new Client({ name: 'service-contract-test', version: '1' });
   await application.connect(serverTransport); await client.connect(clientTransport);
   t.after(async () => { await client.close(); await application.close(); });
+  // Like a real client: once the tools are listed, the SDK checks every result against its output schema.
+  await client.listTools();
   return { client, application };
 }
