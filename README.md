@@ -1,38 +1,38 @@
 # Usage stats
 
-Updated 2026-12-05 by the Usage stats workflow on `main`. The counts are what npm and GitHub publish; nothing is collected from the server or its users.
+Updated 2026-12-06 by the Usage stats workflow on `main`. The counts are what npm and GitHub publish; nothing is collected from the server or its users.
 
 | | Last 7 days | Last 30 days |
 | --- | --- | --- |
-| npm downloads | 409 | 2429 |
-| Repository views | 106 | 1894 |
-| Repository clones | 275 | 1784 |
+| npm downloads | 363 | 2407 |
+| Repository views | 87 | 1911 |
+| Repository clones | 258 | 1780 |
 
 A dash means coverage is incomplete. Each total covers full UTC days through yesterday.
 
-Claude Desktop extension downloads, all releases: 470.
+Claude Desktop extension downloads, all releases: 477.
 
-Docker image downloads from ghcr.io, all versions: 524 (as of 2026-12-05).
+Docker image downloads from ghcr.io, all versions: 540 (as of 2026-12-06).
 
 npm counts every download, including CI runs, mirrors and repeated `npx` installs, and ghcr.io counts every image pull, so read them as a trend rather than a number of users. Daily unique visitors cannot be added up into unique visitors for a longer period.
 
 ## GitHub reach and referrers
 
-GitHub’s rolling 14-day window, recorded on 2026-12-05 (UTC).
+GitHub’s rolling 14-day window, recorded on 2026-12-06 (UTC).
 
-Unique repository visitors: 383. Unique cloners: 184.
+Unique repository visitors: 375. Unique cloners: 173.
 
 | Top referring sites | Views | Unique visitors |
 | --- | ---: | ---: |
 | t.co | 226 | 203 |
-| Google | 62 | 58 |
-| reddit.com | 46 | 33 |
-| github.com | 17 | 12 |
-| com.reddit.frontpage | 7 | 5 |
-| teams.public.onecdn.static.microsoft | 5 | 5 |
-| Bing | 3 | 3 |
-| ecosia.org | 3 | 3 |
+| Google | 64 | 59 |
+| reddit.com | 44 | 31 |
+| github.com | 13 | 10 |
+| com.reddit.frontpage | 8 | 6 |
+| teams.public.onecdn.static.microsoft | 4 | 4 |
+| Bing | 2 | 2 |
 | DuckDuckGo | 2 | 2 |
+| ecosia.org | 2 | 2 |
 | ai-powered.com | 1 | 1 |
 
 ```mermaid
