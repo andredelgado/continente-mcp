@@ -528,7 +528,7 @@ credentials, cookies or file paths.
 | `not_found` | The product, cart line or order does not exist. |
 | `product_unavailable` | The product's page says the website cannot sell it now, as `get_product` reports with `availability: "unavailable"`. Nothing was sent; suggest an alternative. |
 | `not_authenticated` | Sign-in is required and automatic sign-in failed or is not configured. The message says which, and what to do; `signIn` says the same in fields (below). |
-| `upstream_unavailable` | The website could not be reached or returned an error. |
+| `upstream_unavailable` | The website could not be reached or returned an error. When it refuses a public page (search, product page or label) with HTTP 401 or 403, the message says so: signing in does not help, try again later. |
 | `invalid_data` | The website returned something the server does not recognise. |
 | `order_details_unavailable` | Order details could not be read. |
 | `cart_change_rejected` | The website rejected the cart change. The message gives the website's own reason, as short plain text, when it states one. The change was sent, so its outcome stays `unknown`. |

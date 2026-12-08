@@ -289,6 +289,25 @@ test('favorites and orders reject login redirects and failed detail HTTP respons
   fixture.response.ok = () => false;
   assert.equal(errorOf((await new OrdersClient(double<StorefrontClient>(fixture.site)).fetchOrderHistory())).code, 'upstream_unavailable');
 });
+test('a 401 or 403 on a public page is a refusal, not a sign-in problem', async () => {
+  const refused = (status: number) => ({ status: () => status, ok: () => false, headers: () => ({}) });
+  for (const status of [401, 403]) {
+    const error = errorOf(responseStatus(refused(status), 'https://www.continente.pt/pesquisa/?q=leite', 'public'));
+    assert.equal(error.code, 'upstream_unavailable'); assert.match(error.message, new RegExp(`HTTP ${status}`));
+    assert.equal(errorOf(responseStatus(refused(status), 'https://www.continente.pt/conta/encomendas/')).code, 'not_authenticated');
+  }
+  // A login page is still a sign-in problem, even where the page is public.
+  assert.equal(errorOf(responseStatus({ status: () => 200, ok: () => true }, 'https://login.continente.pt/', 'public')).code, 'not_authenticated');
+  assert.equal(errorOf(responseStatus({ status: () => 302, ok: () => false, headers: () => ({ location: '/login/' }) }, 'https://www.continente.pt/pesquisa/', 'public')).code, 'not_authenticated');
+  // Through the clients: search, its later pages, product pages and labels are public, favorites are not.
+  const fixture = website(); fixture.response.ok = () => false; fixture.response.status = () => 403;
+  const catalog = new CatalogClient(double<StorefrontClient>(fixture.site));
+  assert.equal(errorOf(await catalog.searchProducts('leite', 10)).code, 'upstream_unavailable');
+  assert.equal(errorOf(await catalog.searchProducts('leite', 10, { start: 35, grid: 'https://www.continente.pt/on/demandware.store/Sites-continente-Site/default/Search-UpdateGrid?q=leite' })).code, 'upstream_unavailable');
+  assert.equal(errorOf(await catalog.fetchProductDetails('00123')).code, 'upstream_unavailable');
+  assert.equal(errorOf(await catalog.fetchProductLabel('https://www.continente.pt/on/demandware.store/Sites-continente-Site/default/Product-ProductNutritionalInfoTab?pid=00123')).code, 'upstream_unavailable');
+  assert.equal(errorOf(await new FavoritesClient(double<StorefrontClient>(fixture.site)).fetchFavorites()).code, 'not_authenticated');
+});
 test('response policy consistently classifies authentication, redirects and failed payloads', async () => {
   for (const [status, url, location, code] of [
     [401, 'https://www.continente.pt/', undefined, 'not_authenticated'],

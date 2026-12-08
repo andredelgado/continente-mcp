@@ -14,6 +14,7 @@ present. To check whether the website accepts the login, ask to see your cart.
 | `browser_unavailable`: Chromium could not be downloaded | Check the internet connection, then run `npx -y continentept-mcp install-browser` to see the download output. On Linux, add `--with-deps` to install system libraries. |
 | `not_authenticated` | The message says whether no credentials are configured or Continente did not accept them. Check them in the extension's settings or your configuration, or sign in by hand with the command below. See [configuration](configuration.md). |
 | "Sign-in needs you: Continente asks you to confirm you are not a robot" | If a Continente window opened, tick "Não sou um robô" there and press "Avançar", then try again. Otherwise run the command below and do the same in its window. See [configuration](configuration.md#não-sou-um-robô). |
+| `upstream_unavailable`: "Continente refused the request (HTTP 403)" | The website is refusing requests from this network, which can happen on cloud servers and VPNs. Signing in does not change it. Wait and try again later, or run the server from another network. |
 | Sign-in keeps failing | Run the command below to watch the browser and complete any extra verification the website asks for. |
 | Session status shows `authentication.state` is `unknown` | Ask to see your cart. The server checks the website for that request. Cached favorites can be returned before a login check. |
 | Favorites are stale, or not marked in search results | Call `list_favorites` with `refresh: true`, then search again. |

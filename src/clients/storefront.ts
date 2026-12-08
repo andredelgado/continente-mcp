@@ -7,6 +7,7 @@ import { failure, success } from '../domain/index.js';
 import { parseProductSearchPage, parseSearchPagination, parseFavoritesPageData, STOREFRONT_ORIGIN, storefrontUrl } from '../parsers/catalog.js';
 import type { BrowserLease, StorefrontSession } from '../session/browser.js';
 import { responseStatus, authenticatedPayload, allowedCartMutation, cartOperationMethod } from './policy.js';
+import type { PageAccess } from './policy.js';
 import { orderHistoryUrl } from '../parsers/orders.js';
 import { field } from '../parsers/records.js';
 
@@ -24,13 +25,13 @@ export class StorefrontClient {
   io<T>(lease: BrowserLease, operation: () => Promise<T>): Promise<T> {
     return requestIO(operation, () => this.session.invalidate?.(lease) ?? lease.context.close());
   }
-  async navigateToStorefrontPage(path: string): Promise<Result<BrowserLease, ToolError>> {
+  async navigateToStorefrontPage(path: string, access: PageAccess = 'account'): Promise<Result<BrowserLease, ToolError>> {
     const url = storefrontUrl(path);
     if (!url || isForbiddenCheckoutRequest(url)) return failure('invalid_data', 'This storefront page is outside the permitted shopping boundary');
     try {
       const lease = await this.session.ensureReady();
       const response = await this.io(lease, () => lease.page.goto(url, { waitUntil: 'domcontentloaded', timeout: requestTimeout(20000) }));
-      const status = responseStatus(response, lease.page.url());
+      const status = responseStatus(response, lease.page.url(), access);
       if (!status.ok && status.error.code === 'not_authenticated') this.session.recordAuthentication?.(false);
       if (!status.ok) return status;
       return success(lease);
@@ -41,9 +42,9 @@ export class StorefrontClient {
    * land on an interim page while the website sets up its session, so a page without the marker is
    * loaded once more; `ready` says whether the marker appeared. `landed` rejects a final URL early.
    */
-  async readPage(path: string, marker: string, landed?: (url: URL) => ToolError | null): Promise<Result<{ html: string; url: string; ready: boolean }, ToolError>> {
+  async readPage(path: string, marker: string, landed?: (url: URL) => ToolError | null, access: PageAccess = 'account'): Promise<Result<{ html: string; url: string; ready: boolean }, ToolError>> {
     for (let attempt = 1; ; attempt++) {
-      const response = await this.navigateToStorefrontPage(path);
+      const response = await this.navigateToStorefrontPage(path, access);
       if (!response.ok) return response;
       const lease = response.value;
       const rejected = landed?.(new URL(lease.page.url()));
@@ -54,8 +55,8 @@ export class StorefrontClient {
       } catch (error) { return browserFailure(error); }
     }
   }
-  async html(path: string, marker = 'main, [role="main"], .product-line, a[href*="/produto/"]'): Promise<Result<string, ToolError>> {
-    const page = await this.readPage(path, marker);
+  async html(path: string, marker = 'main, [role="main"], .product-line, a[href*="/produto/"]', access: PageAccess = 'account'): Promise<Result<string, ToolError>> {
+    const page = await this.readPage(path, marker, undefined, access);
     if (!page.ok) return page;
     return page.value.ready ? success(page.value.html) : failure('upstream_unavailable', 'Page readiness marker was not found');
   }
@@ -66,14 +67,15 @@ export class CatalogClient implements CatalogGateway {
     // The website redirects a product page it does not show to this session to its home page. It may be
     // sold elsewhere: the same product can open signed in and redirect signed out.
     const page = await this.site.readPage(productPath(reference), 'h1.product-name, .ct-pdp--prices',
-      url => url.pathname.startsWith('/produto/') ? null : failure('not_found', 'The website does not show this product to this session: it may not be sold in your area, or no longer be sold').error);
+      url => url.pathname.startsWith('/produto/') ? null : failure('not_found', 'The website does not show this product to this session: it may not be sold in your area, or no longer be sold').error,
+      'public');
     if (!page.ok) return page;
     return page.value.ready ? success({ html: page.value.html, url: page.value.url }) : failure('invalid_data', 'Product detail content is unavailable');
   }
   async fetchProductLabel(url: string): Promise<Result<string, ToolError>> {
     const href = storefrontUrl(url);
     if (!href || !new URL(href).pathname.endsWith('/Product-ProductNutritionalInfoTab')) return failure('invalid_input', 'Invalid product label URL');
-    return readContinuation(this.site, href);
+    return readContinuation(this.site, href, 'public');
   }
   /**
    * Read result pages until `limit` products are collected, at most five pages. `resume` continues
@@ -85,8 +87,8 @@ export class CatalogClient implements CatalogGateway {
     const from = resume?.start ?? 0;
     const resumeUrl = resume?.grid ? searchGridUrl(resume.grid, from) : null;
     // The results grid's own continuation links keep the sort and filter, so only the first page needs them.
-    const first = resumeUrl ? await readContinuation(this.site, resumeUrl)
-      : await this.site.html(`/pesquisa/?${siteSearchQuery(query, site)}`, '.ct-inner-tile-wrap, .search-noresults-wrapper, .search-no-results, [data-search-empty]');
+    const first = resumeUrl ? await readContinuation(this.site, resumeUrl, 'public')
+      : await this.site.html(`/pesquisa/?${siteSearchQuery(query, site)}`, '.ct-inner-tile-wrap, .search-noresults-wrapper, .search-no-results, [data-search-empty]', 'public');
     if (!first.ok) return first;
     const pages: string[] = []; const starts: number[] = []; const failures: ToolError[] = []; const ids = new Set<string>(); const seen = new Set<string>(); const visited = new Set<string>();
     let html = first.value; let start = resumeUrl ? from : 0; let grid = resume?.grid ?? null; let nextCursor: string | null = null;
@@ -108,7 +110,7 @@ export class CatalogClient implements CatalogGateway {
       if (visited.has(continuation.value.url) || (index > 0 && seen.size === previousCount)) { failures.push(failure('invalid_data', 'Search pagination did not advance').error); break; }
       if (index === 4) break;
       visited.add(continuation.value.url);
-      const response = await readContinuation(this.site, continuation.value.url);
+      const response = await readContinuation(this.site, continuation.value.url, 'public');
       if (!response.ok) { failures.push(response.error); break; }
       html = response.value; start = continuation.value.start;
     }
@@ -132,11 +134,11 @@ export function searchGridUrl(base: string, start: number): string {
   const url = new URL(base); url.searchParams.set('start', String(start)); url.searchParams.set('sz', '35');
   return url.href;
 }
-async function readContinuation(site: StorefrontClient, url: string): Promise<Result<string, ToolError>> {
+async function readContinuation(site: StorefrontClient, url: string, access: PageAccess = 'account'): Promise<Result<string, ToolError>> {
   try {
     const lease = await site.session.ensureReady();
     const response = await site.io(lease, () => lease.context.request.get(url, { timeout: requestTimeout(10000), maxRedirects: 0 }));
-    const status = responseStatus(response, response.url?.() ?? url);
+    const status = responseStatus(response, response.url?.() ?? url, access);
     return status.ok ? success(await site.io(lease, () => response.text())) : status;
   } catch (error) { return error instanceof RequestStopped ? failure(error.code) : browserFailure(error); }
 }

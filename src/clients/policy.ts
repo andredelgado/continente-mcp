@@ -13,16 +13,28 @@ export function isLoginUrl(value: string): boolean {
 export interface HttpResponse {
   ok(): boolean; status(): number; url?(): string; headers?(): Record<string, string>;
 }
-/** Only known authentication evidence triggers recovery; arbitrary upstream failures do not. */
-export function responseStatus(response: HttpResponse | null, finalUrl: string) {
+/**
+ * Whether a page belongs to the account (cart, favorites, orders, coupons) or is one anyone can open
+ * (search, product pages and labels).
+ */
+export type PageAccess = 'account' | 'public';
+/**
+ * Only known authentication evidence triggers recovery; arbitrary upstream failures do not. A 401 or
+ * 403 on a public page is the website refusing the request, often traffic from a blocked network, and
+ * signing in would not help, so only a login page or redirect there means sign-in.
+ */
+export function responseStatus(response: HttpResponse | null, finalUrl: string, access: PageAccess = 'account') {
   const status = response?.status();
   const location = response?.headers?.().location;
   let redirect = '';
   try { if (location) redirect = new URL(location, STOREFRONT_ORIGIN).href; }
   catch { return failure('invalid_data', 'Invalid response redirect'); }
-  if (status === 401 || status === 403 || isLoginUrl(finalUrl) || (status && status >= 300 && status < 400 && isLoginUrl(redirect))) {
-    return failure('not_authenticated');
+  const login = isLoginUrl(finalUrl) || (status && status >= 300 && status < 400 && isLoginUrl(redirect));
+  if (!login && access === 'public' && (status === 401 || status === 403)) {
+    return failure('upstream_unavailable', `Continente refused the request (HTTP ${status}). The website may be blocking automated `
+      + 'traffic from this network for a while; try again later. Signing in does not change this.');
   }
+  if (status === 401 || status === 403 || login) return failure('not_authenticated');
   if (!storefrontUrl(finalUrl)) return failure('invalid_data', 'Unexpected response origin');
   if (status === 404) return failure('not_found');
   return response?.ok() ? success(undefined) : failure('upstream_unavailable', `The website returned HTTP ${status ?? 'with no status'}`);

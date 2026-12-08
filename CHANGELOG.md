@@ -10,6 +10,10 @@ All notable changes to this project are documented here. The format follows
 
 - Playwright 1.65.2, in the npm package and the Docker image. The server downloads the matching Chromium once, the first time it starts after updating.
 
+### Fixed
+
+- When Continente refuses a search, product page or label with HTTP 401 or 403, the tool now returns `upstream_unavailable` saying the website refused the request and to try again later. It used to return `not_authenticated` with sign-in instructions, which contradicted itself ("Searching and product details work without signing in") and pointed at credentials that would not help. The weekly site check hit this when the website briefly blocked GitHub's runners. Account pages (cart, favorites, orders, coupons) still treat 401 and 403 as a sign-in problem.
+
 ## [1.0.1] - 2026-12-06
 
 ### Fixed
