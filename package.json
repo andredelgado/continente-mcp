@@ -75,9 +75,9 @@
     "check:site": "npm run build && node build/tools/site-check.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/server": "2.4.0",
+    "@modelcontextprotocol/server": "2.5.0",
     "cheerio": "1.2.0",
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
