@@ -1,24 +1,24 @@
 # Usage stats
 
-Updated 2026-12-24 by the Usage stats workflow on `main`. The counts are what npm and GitHub publish; nothing is collected from the server or its users.
+Updated 2026-12-25 by the Usage stats workflow on `main`. The counts are what npm and GitHub publish; nothing is collected from the server or its users.
 
 | | Last 7 days | Last 30 days |
 | --- | --- | --- |
-| npm downloads | 226 | 1845 |
-| Repository views | 66 | 794 |
-| Repository clones | 145 | 976 |
+| npm downloads | 200 | 1851 |
+| Repository views | 58 | 784 |
+| Repository clones | 104 | 965 |
 
 A dash means coverage is incomplete. Each total covers full UTC days through yesterday.
 
-Claude Desktop extension downloads, all releases: 631.
+Claude Desktop extension downloads, all releases: 643.
 
-Docker image downloads from ghcr.io, all versions: 1205 (as of 2026-12-24).
+Docker image downloads from ghcr.io, all versions: 1242 (as of 2026-12-25).
 
 npm counts every download, including CI runs, mirrors and repeated `npx` installs, and ghcr.io counts every image pull, so read them as a trend rather than a number of users. Daily unique visitors cannot be added up into unique visitors for a longer period.
 
 ## GitHub reach and referrers
 
-GitHub’s rolling 14-day window, recorded on 2026-12-24 (UTC).
+GitHub’s rolling 14-day window, recorded on 2026-12-25 (UTC).
 
 Unique repository visitors: 53. Unique cloners: 174.
 
